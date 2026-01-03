@@ -145,7 +145,9 @@ const WebRenderModal: React.FC<WebRenderModalProps> = ({
 		unresolved: unresolvedComposition,
 	} = context;
 
-	const [renderMode, setRenderMode] = useState<RenderType>('video');
+	const [renderMode, setRenderMode] = useState<RenderType>(
+    resolvedComposition.durationInFrames <= 1 ? 'still' : 'video'
+);
 	const [tab, setTab] = useState<TabType>('general');
 	const [imageFormat, setImageFormat] = useState<RenderStillImageFormat>('png');
 	const [frame, setFrame] = useState(() => initialFrame);
